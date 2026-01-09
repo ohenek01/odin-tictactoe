@@ -6,7 +6,7 @@ const GameBoard = (() => {
     const setCell = (index, marker) => {
         if(board[index] === ""){
             board[index] = marker;
-            return true
+            return true;
         }
         return false;
     }
@@ -16,4 +16,72 @@ const GameBoard = (() => {
     }
 
     return { getBoard, setCell, reset };
-})
+})();
+
+const Player = (name, marker) => {
+    return { name, marker }
+}
+
+const GameController = (() => {
+    const player1 = Player("Player 1", "O");
+    const player2 = Player("Player 2", "X");
+
+    let currentPlayer = player1;
+    let gameOver = false;
+
+    const winPatterns = [
+        [0, 1, 2], [3, 4, 5], [6, 7, 8],
+        [0, 3, 6], [1, 4, 7], [2, 5, 8],
+        [0, 4, 8], [2, 4, 6]
+    ];
+
+    const playRound = (index) => {
+        if(gameOver) return;
+
+        if(GameBoard.setCell(index, currentPlayer.marker)){
+            if(checkWin()){
+                gameOver = true;
+                DisplayController.showResult(`${currentPlayer} wins!`);
+                return;
+            }
+            if(checkDraw()){
+                gameOver = true;
+                DisplayController.showResult(`It's a draw!`);
+                return;
+            }
+
+            switchPlayer();
+        };
+    };
+
+    const switchPlayer = () => {
+        currentPlayer = currentPlayer === player1 ? player2 : player1;
+        DisplayController.updateTurn(currentPlayer.name);
+    };
+
+    const checkWin = () => {
+        return winPatterns.some(combo => 
+            combo.every(index => 
+                GameBoard.getBoard()[index] === currentPlayer.marker
+            )
+        );
+    };
+
+    const checkDraw = () => {
+        return GameBoard.getBoard().every(cell => cell !== "");
+    };
+
+    const restart = () => {
+        GameBoard.reset();
+        currentPlayer = player1;
+        gameOver = false;
+    }
+
+    DisplayController.render();
+    DisplayController.updateTurn(currentPlayer.name);
+    DisplayController.clearResult();
+
+    return { playRound, restart }
+})();
+
+const
