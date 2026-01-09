@@ -41,7 +41,7 @@ const GameController = (() => {
         if(GameBoard.setCell(index, currentPlayer.marker)){
             if(checkWin()){
                 gameOver = true;
-                DisplayController.showResult(`${currentPlayer} wins!`);
+                DisplayController.showResult(`${currentPlayer.name} wins!`);
                 return;
             }
             if(checkDraw()){
@@ -75,13 +75,48 @@ const GameController = (() => {
         GameBoard.reset();
         currentPlayer = player1;
         gameOver = false;
+        DisplayController.render();
+        DisplayController.updateTurn(currentPlayer.name);
+        DisplayController.clearResult();
     }
-
-    DisplayController.render();
-    DisplayController.updateTurn(currentPlayer.name);
-    DisplayController.clearResult();
 
     return { playRound, restart }
 })();
 
-const
+const DisplayController = (() => {
+    const cells = document.querySelectorAll(".cells");
+    const turnText = document.querySelector(".turn");
+    const resultText = document.querySelector(".result");
+    const restartBtn = document.querySelector(".restartbtn");
+
+    const render = () => {
+        cells.forEach((cell, index) => {
+            cell.textContent = GameBoard.getBoard()[index];
+        })
+    }
+
+    const updateTurn = (playerName) => {
+        turnText.textContent = `${playerName}'s turn!`;
+    }
+
+    const showResult = (message) => {
+        resultText.textContent = message;
+    }
+
+    const clearResult = () => {
+        resultText.textContent = "";
+    }
+
+    cells.forEach((cell, index) => {
+        cell.addEventListener("click", () => {
+            GameController.playRound(index);
+            render();
+        })
+    })
+
+    restartBtn.addEventListener("click", () => {
+        GameController.restart();
+    })
+
+    return { render, updateTurn, clearResult, showResult }
+})();
