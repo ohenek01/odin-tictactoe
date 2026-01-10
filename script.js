@@ -1,3 +1,6 @@
+const player1Name = prompt("Enter Player 1 name(X):") || Player1;
+const player2Name = prompt("Enter player 2 name(O):") || Player2;
+
 const GameBoard = (() => {
     const board = ["", "", "", "", "", "", "", "", ""];
 
@@ -23,10 +26,12 @@ const Player = (name, marker) => {
 }
 
 const GameController = (() => {
-    const player1 = Player("Player 1", "O");
-    const player2 = Player("Player 2", "X");
+    const players = [
+        Player(player1Name, "X"),
+        Player(player2Name, "O")
+    ]; 
 
-    let currentPlayer = player1;
+    let currentPlayer = players[0];
     let gameOver = false;
 
     const winPatterns = [
@@ -55,7 +60,7 @@ const GameController = (() => {
     };
 
     const switchPlayer = () => {
-        currentPlayer = currentPlayer === player1 ? player2 : player1;
+        currentPlayer = currentPlayer === players[0] ? players[1] : players[0];
         DisplayController.updateTurn(currentPlayer.name);
     };
 
@@ -73,7 +78,7 @@ const GameController = (() => {
 
     const restart = () => {
         GameBoard.reset();
-        currentPlayer = player1;
+        currentPlayer = players[0];
         gameOver = false;
         DisplayController.render();
         DisplayController.updateTurn(currentPlayer.name);
@@ -120,3 +125,4 @@ const DisplayController = (() => {
 
     return { render, updateTurn, clearResult, showResult }
 })();
+
