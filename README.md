@@ -69,6 +69,12 @@ The game detects wins, draws, and prevents invalid moves.
 
 ---
 
+### Live Preview
+
+https://ohenek01.github.io/odin-tictactoe/
+
+---
+
 ### Learning Outcomes
 1. Understanding factory functions and modules
 2. Managing state without global variables
