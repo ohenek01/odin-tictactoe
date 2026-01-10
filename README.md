@@ -62,7 +62,7 @@ The game detects wins, draws, and prevents invalid moves.
    ```
 2.	Navigate to the project folder:
    ```bash
-    cd odin-tic-tac-toe
+    cd odin-tictactoe
   ```
 3.	Open index.html in your browser.
   No additional setup or dependencies are required.
